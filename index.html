@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="관제실">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <meta name="robots" content="noindex, nofollow">
+    <title>관제실</title>
+    <link rel="stylesheet" href="room.css?v=749654c63f">
+  </head>
+  <body class="snap">
+    <header class="top">
+      <div class="brand">관제실<span id="live" class="live" title="실시간 연결"></span></div>
+      <p class="brief" id="brief">읽는 중</p>
+      <div class="chips" id="chips"></div>
+      <div class="tools">
+        <button id="bNote" class="btn">메모</button>
+        <button id="bSlack" class="btn">슬랙에 요약</button>
+        <button id="bWide" class="btn" title="무대만 크게 보기 (F)">무대 크게</button>
+        <a class="btn ghost" href="lanes.html">기록 판</a>
+      </div>
+    </header>
+    <form class="cmd" id="cmdForm" autocomplete="off">
+      <label for="cmd">뮤즈에게</label>
+      <input id="cmd" maxlength="2000" placeholder="시킬 일을 한 줄로. 예: 오늘 아침 daily 실패한 거 봐 줘">
+      <button class="btn primary" id="cmdGo">발주</button>
+      <span class="hint">발주서가 받은편지함에 뜨고, 보내기를 눌러야 시작함</span>
+    </form>
+    <main class="grid" id="grid">
+      <section class="stagebox">
+        <div class="stage" id="stage">
+          <div class="world" id="world"></div>
+          <div class="labels" id="labels"></div>
+        </div>
+        <div class="legend">
+      <span><i class="dot wait"></i>나를 기다림</span><span><i class="dot work"></i>일하는 중</span><span><i class="dot fail"></i>실패</span><span><i class="dot idle"></i>쉼</span><span><i class="dot ghost"></i>통로 없음(유리 덮개)</span>
+      <span class="grow"></span><span id="links" class="links"></span>
+    </div>
+      </section>
+      <aside class="side">
+        <nav class="tabs"
+          id="tabs"><button data-t="inbox" class="on">받은편지함 <b id="nInbox"></b></button><button data-t="held">미뤄 둔 것 <b id="nHeld"></b></button><button data-t="acts">한 일</button><button data-t="detail" class="monly">현황</button></nav>
+        <div class="list" id="list"></div>
+      </aside>
+      <section class="detail" id="detail"></section>
+    </main>
+    <div class="pop" id="pop" hidden>
+      <div class="popbox">
+        <h3 id="popTitle"></h3>
+        <textarea id="popText" rows="4" placeholder="수집함에 적을 내용"></textarea>
+        <pre id="popPre" hidden></pre>
+        <div id="popRead" class="read" hidden></div>
+        <div
+          class="row"><button class="btn" id="popCancel">닫기</button><button class="btn primary" id="popOk">수집함에 적기</button></div>
+      </div>
+    </div>
+    <script src="snap.js?v=749654c63f"></script>
+  </body>
+</html>
